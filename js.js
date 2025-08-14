@@ -1,5 +1,20 @@
+/* Get a random number between 1 and 3*/
+/* Return either 'rock', 'paper', or 'scissors' depending on the number */
 function getComputerChoice() {
-    return Math.ceil(Math.random() * 3);
+    let n = Math.ceil(Math.random() * 3);
+    switch (n) {
+        case 1:
+            return 'rock';
+            break;
+        case 2:
+            return 'paper';
+            break;
+        case 3:
+            return 'scissors';
+            break;
+        default:
+            return 'number is out of range';
+            break;
+    }
 }
 
-console.log(getComputerChoice());
