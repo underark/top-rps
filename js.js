@@ -18,3 +18,12 @@ function getComputerChoice() {
     }
 }
 
+/* Prompt user for choice of 'rock', 'paper', or 'scissors' */
+/* Do not let user input invalid values */
+/* Return the choice */
+function getHumanChoice() {
+    let c = prompt("Please choose 'rock', 'paper', or 'scissors");
+    return c;
+}
+
+console.log(getHumanChoice());
