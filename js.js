@@ -22,7 +22,23 @@ function getComputerChoice() {
 /* Do not let user input invalid values */
 /* Return the choice */
 function getHumanChoice() {
-    let c = prompt("Please choose 'rock', 'paper', or 'scissors");
+    let c;
+    let cont = true;
+    do {
+        c = prompt("Choose rock, paper, or scissors");
+        c = c.toLowerCase();
+        switch (c) {
+            case 'rock':
+                cont = false;
+                break;
+            case 'paper':
+                cont = false;
+                break;
+            case 'scissors':
+                cont = false;
+                break;
+        }
+     } while (cont == true);
     return c;
 }
 
