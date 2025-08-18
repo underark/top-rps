@@ -2,24 +2,31 @@ let humanScore = 0;
 let computerScore = 0;
 
 document.addEventListener("DOMContentLoaded", () => {
-    const rock = document.querySelector("#rock");
-    const paper = document.querySelector("#paper");
-    const scissors = document.querySelector("#scissors");
     const menu = document.querySelector(".menu");
+    const results = document.querySelector("#results");
+    const move = document.querySelector("#move");
 
     menu.addEventListener("click", (e) => {
-        let target = e.target;
+        const target = e.target;
+        const computerMove = getComputerChoice();
 
         switch (target.id) {
             case "rock":
-                playRound("rock", getComputerChoice());
+                playRound("rock", computerMove);
                 break;
             case "paper":
-                playRound("paper", getComputerChoice());
+                playRound("paper", computerMove);
                 break;
             case "scissors":
-                playRound("scissors", getComputerChoice());
+                playRound("scissors", computerMove);
                 break;
+        }
+        move.textContent = `Human throws ${target.id} and Computer throws ${computerMove}`;
+        
+        if (humanScore == maxRounds || computerScore == maxRounds) {
+            results.textContent = humanScore > computerScore ? "Human wins!" : "Computer wins!";
+        } else {
+            results.textContent = `Human: ${humanScore} Computer: ${computerScore}`;
         }
     });
 })
@@ -49,15 +56,6 @@ function getComputerChoice() {
     }
 }
 
-/* 
-    Prompt user for choice of 'rock', 'paper', or 'scissors'
-    Do not let user input invalid values 
-    Return the choice
-*/
-function getHumanChoice(button) {
-    return button.textContent;
-}
-
 // Find the round winner by comparing the choices against winning combinations
 function findWinner(humanChoice, computerChoice) {
     const winningChoices = new Map([
@@ -80,15 +78,10 @@ function findWinner(humanChoice, computerChoice) {
 function playRound(humanChoice, computerChoice) {
     let result = findWinner(humanChoice, computerChoice);
     switch (result) {
-        case 0:
-            console.log(`It's a draw! You both chose ${humanChoice}`);
-            break;
         case 1:
-            console.log(`You win! ${humanChoice} beats ${computerChoice}`);
             humanScore++;
             break;
         case 2:
-            console.log(`You lose! ${computerChoice} beats ${humanChoice}`);
             computerScore++;
     }
 }
