@@ -1,3 +1,28 @@
+let humanScore = 0;
+let computerScore = 0;
+
+document.addEventListener("DOMContentLoaded", () => {
+    const rock = document.querySelector("#rock");
+    const paper = document.querySelector("#paper");
+    const scissors = document.querySelector("#scissors");
+    const menu = document.querySelector(".menu");
+
+    menu.addEventListener("click", (e) => {
+        let target = e.target;
+
+        switch (target.id) {
+            case "rock":
+                playRound("rock", getComputerChoice());
+                break;
+            case "paper":
+                playRound("paper", getComputerChoice());
+                break;
+            case "scissors":
+                playRound("scissors", getComputerChoice());
+                break;
+        }
+    });
+})
 
 
 const maxRounds = 5;
@@ -52,30 +77,28 @@ function findWinner(humanChoice, computerChoice) {
     }
 }
 
+function playRound(humanChoice, computerChoice) {
+    let result = findWinner(humanChoice, computerChoice);
+    switch (result) {
+        case 0:
+            console.log(`It's a draw! You both chose ${humanChoice}`);
+            break;
+        case 1:
+            console.log(`You win! ${humanChoice} beats ${computerChoice}`);
+            humanScore++;
+            break;
+        case 2:
+            console.log(`You lose! ${computerChoice} beats ${humanChoice}`);
+            computerScore++;
+    }
+}
+
 function playGame() {
-    let humanScore = 0;
-    let computerScore = 0;
-    
 /*
     Find the winner of the round
     Log the winner in the console
     Increment the winner's score
 */
-    function playRound(humanChoice, computerChoice) {
-        let result = findWinner(humanChoice, computerChoice);
-        switch (result) {
-            case 0:
-                console.log(`It's a draw! You both chose ${humanChoice}`);
-                break;
-            case 1:
-                console.log(`You win! ${humanChoice} beats ${computerChoice}`);
-                humanScore++;
-                break;
-            case 2:
-                console.log(`You lose! ${computerChoice} beats ${humanChoice}`);
-                computerScore++;
-        }
-    }
 
     for (let roundNumber = 0; roundNumber < maxRounds; roundNumber++) {
         console.log(`Round ${roundNumber + 1}`);
@@ -87,4 +110,3 @@ function playGame() {
     console.log(`Final scores are human: ${humanScore} and computer: ${computerScore}`);
 }
 
-playGame();
